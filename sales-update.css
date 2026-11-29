@@ -35,14 +35,3 @@
 .sales-research .chapter-content{padding-top:90px;padding-bottom:80px}
 #services:has(.sales-overview),#company:has(.sales-team){height:auto;min-height:100svh;overflow:visible}
 @media(max-width:760px){.sales-columns,.sales-three,.sales-effect-columns{grid-template-columns:1fr}.sales-effect-columns h4{min-height:0}.sales-case-flow{grid-template-columns:1fr;gap:8px}.sales-case-flow .sales-arrow{transform:rotate(90deg)}.sales-risk-row,.sales-risk-head{grid-template-columns:minmax(0,1fr) 18px minmax(0,1.35fr);gap:8px}.sales-card{padding:16px}.sales-effect-slide{padding:22px}.sales-overview,.sales-team{margin:28px 0}}
-
-/* Original sales-deck screenshots (Japanese source). The localized HTML remains available. */
-.sales-original-slide{margin:24px 0;width:100%;max-width:100%;text-align:left}
-.sales-original-slide a{display:block;border:1px solid #b99b60;border-radius:3px;overflow:hidden;background:#fffaf0;box-shadow:0 16px 40px rgba(0,0,0,.22)}
-.sales-original-slide a:focus-visible{outline:2px solid #d7ba80;outline-offset:4px}
-.sales-original-slide img{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:1920/1081;object-fit:contain}
-.sales-original-slide figcaption{font-size:13px;color:#c9c5bd;line-height:1.6;margin:8px 0}
-.sales-slide-text{margin:12px 0 28px;border-bottom:1px solid rgba(201,173,120,.22)}
-.sales-slide-text summary{cursor:pointer;color:#d2b67e;padding:10px 0;line-height:1.6;font-size:14px}
-html:not([lang="ja"]) .sales-original-slide{display:none!important}
-@media(max-width:760px){.sales-original-slide{margin:18px 0}.sales-original-slide figcaption{font-size:12px}}
