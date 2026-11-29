@@ -9,7 +9,7 @@ if(!Array.isArray(data?.slides))return;
 const figures=[];
 for(let n=1;n<=5;n++){
  if(!data.slides.includes(n))continue;
- const url='./assets/local-llm-slide-'+String(n).padStart(2,'0')+'.webp';
+ const url='./assets/local-llm-slide-'+String(n).padStart(2,'0')+'.png';
  const figure=document.createElement('figure');
  const link=document.createElement('a');
  link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.setAttribute('aria-label',names[n-1]+'（拡大表示）');
