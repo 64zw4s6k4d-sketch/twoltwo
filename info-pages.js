@@ -61,7 +61,7 @@
    }
    syncCaseButton(lang);
    const type=document.body.dataset.informationPage;
-   const title=type==='philosophy'?translate('philosophyPage.label',lang):(type==='cases'?translate('nav.projects',lang):translate('nav.technology',lang));
+   const title=type==='philosophy'?translate('philosophyPage.label',lang):(type==='cases'?translate('nav.projects',lang):type==='research'?translate('sales.research',lang):translate('nav.technology',lang));
    document.title=title+' | 2L²';
  }
  btns.forEach(node=>node.addEventListener('click',()=>setLang(node.dataset.lang)));

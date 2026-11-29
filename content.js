@@ -120,7 +120,7 @@ window.SITE_COPY={
     "technology": {
       "kicker": "03 / OUR STRENGTHS",
       "title": "必要な業務に<br>必要分の機能を<br>導入コストを最小限に",
-      "intro": "資料検索・アクセス制御・ローカルLLMによる回答作成を 業務とセキュリティ要件に合わせて設計",
+      "intro": "",
       "l1": "権限制御",
       "d1": "部署や役割ごとに、閲覧できる情報や操作を管理",
       "l2": "独自RAG",
@@ -516,7 +516,7 @@ window.SITE_COPY={
     "technology": {
       "kicker": "03 / OUR STRENGTHS",
       "title": "AI software built around<br>internal information and workflows.",
-      "intro": "We develop the components a workflow needs, including internal RAG search, role-based access controls and local LLM drafting, based on the organization's security requirements.",
+      "intro": "",
       "l1": "Access Control",
       "d1": "Manage document and operation permissions by role",
       "l2": "Proprietary RAG",
@@ -912,7 +912,7 @@ window.SITE_COPY={
     "technology": {
       "kicker": "03 / OUR STRENGTHS",
       "title": "พัฒนาระบบ AI<br>ตามข้อมูลและงานขององค์กร",
-      "intro": "เราพัฒนา RAG สำหรับค้นเอกสาร การควบคุมสิทธิ์ และการร่างคำตอบด้วย Local LLM ตามลักษณะงานและความปลอดภัยขององค์กร",
+      "intro": "",
       "l1": "การควบคุมสิทธิ์",
       "d1": "กำหนดสิทธิ์เข้าถึงเอกสารและการใช้งานตามบทบาท",
       "l2": "RAG ที่พัฒนาขึ้นเอง",
