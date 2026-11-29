@@ -131,7 +131,7 @@ async function topPage(browser,label,width,height,mobile){
       assert.equal(await page.locator('#scheduled-execution-details .schedule-ui-saved-card').count(),1);
       const logo=page.locator('#scheduled-execution-details .schedule-ui-brand img');
       assert(await logo.evaluate(img=>img.complete&&img.naturalWidth>0),'2L² logo failed to load');
-      assert.match(await page.locator('#scheduled-execution-details').innerText(),/AI実行システムへの接続が必要/);
+      assert.equal(await page.locator('#scheduled-execution-details .schedule-program-status').count(),0);
       await inspect(page,label+' strengths');await screenshot(page,label+'-strengths');
     });
     await caseTest(label+' onboarding link and selected language',async()=>{
