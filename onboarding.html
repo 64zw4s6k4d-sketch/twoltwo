@@ -7,6 +7,14 @@
 <link rel="icon" type="image/png" href="./assets/favicon.png">
 <link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./privacy.css"><link rel="stylesheet" href="./onboarding-flow.css">
 <script defer src="./privacy.js"></script>
+<style>
+.onboarding-effects-gallery[hidden]{display:none!important}
+.onboarding-effects-gallery{display:grid;gap:clamp(16px,3vw,36px);width:100%;margin:0 auto}
+.onboarding-effects-gallery a{display:block;border:1px solid rgba(201,173,120,.22);border-radius:4px;overflow:hidden;box-shadow:0 16px 42px rgba(0,0,0,.24)}
+.onboarding-effects-gallery img{display:block;width:100%;height:auto;object-fit:contain}
+.onboarding-effects-ready .onboarding-flow{display:none!important}
+.onboarding-effects-gallery a:focus-visible{outline:2px solid #c9ad78;outline-offset:4px}
+</style>
 </head>
 <body class="privacy-page customer-detail-page" data-customer-page="onboarding">
 <header class="site-header privacy-header" id="site-header">
@@ -19,6 +27,27 @@
 <main class="privacy-main onboarding-main" id="main">
 <div class="privacy-frame" aria-hidden="true"><span></span><span></span></div>
 <div class="privacy-container onboarding-container">
+
+<!-- Show both approved original images only after they have loaded. -->
+<div class="onboarding-effects-gallery" hidden lang="ja" aria-label="導入効果">
+ <a href="./assets/onboarding-effect-01.webp" target="_blank" rel="noopener" aria-label="導入効果 — 業務効率の向上（画像を拡大）"><img src="./assets/onboarding-effect-01.webp" alt="導入効果 — 業務効率の向上。短期・中期・長期の目標" decoding="async"></a>
+ <a href="./assets/onboarding-effect-02.webp" target="_blank" rel="noopener" aria-label="導入効果 — コスト削減（画像を拡大）"><img src="./assets/onboarding-effect-02.webp" alt="導入効果 — コスト削減。短期・中期・長期の目標" decoding="async"></a>
+</div>
+<script>
+(() => {
+ const gallery = document.querySelector('.onboarding-effects-gallery');
+ const images = Array.from(gallery.querySelectorAll('img'));
+ const ready = () => {
+  if (images.every(img => img.complete && img.naturalWidth > 0)) {
+   gallery.hidden = false;
+   gallery.parentElement.classList.add('onboarding-effects-ready');
+  }
+ };
+ images.forEach(img => img.addEventListener('load', ready, {once:true}));
+ ready();
+})();
+</script>
+
 
 <!-- JA -->
 <section class="onboarding-flow" data-policy-lang="ja" lang="ja">
