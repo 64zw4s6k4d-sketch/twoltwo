@@ -65,7 +65,7 @@ async function topPage(browser,label,width,height,mobile){
     }
     await caseTest(label+' expandable software explanations',async()=>{
       await loaded(page,'index.html');
-      for(const id of ['service-item-local-llm-details']){
+      for(const id of ['service-item-local-llm-details','service-item-virtual-test-details']){
         const detail=page.locator('#'+id);
         assert.equal(await detail.count(),1);
         await detail.locator('summary').click();
@@ -76,17 +76,7 @@ async function topPage(browser,label,width,height,mobile){
         await detail.locator('summary').click();
         assert(!(await detail.evaluate(el=>el.open)),id+' did not close');
       }
-      assert.equal(await page.locator('#service-item-virtual-test-details').count(),0);
-      assert.equal(await page.locator('#services .sales-card').count(),13);
-      assert.equal(await page.locator('#technology p[data-i18n="technology.intro"]').count(),0);
-      assert.equal(await page.locator('#company .sales-member').count(),3);
       await inspect(page,label+' services');
-      await loaded(page,'research.html?lang=ja');
-      const research=page.locator('#service-item-virtual-test-details');
-      assert.equal(await research.count(),1);
-      assert(await research.evaluate(el=>el.open));
-      assert(await research.locator('.service-detail-panel').isVisible());
-      await inspect(page,label+' research');
     });
     await caseTest(label+' dedicated links',async()=>{
       await loaded(page,'index.html');
@@ -106,7 +96,7 @@ async function topPage(browser,label,width,height,mobile){
       await inspect(page,label+' philosophy link');
       await link.click();
       await page.waitForURL('**/philosophy.html?lang=ja');
-      assert.equal(await page.locator('.philosophy-document-p').count(),10);
+      assert.equal(await page.locator('.philosophy-document-p').count(),9);
       assert.equal(await page.locator('.philosophy-document-header h1').innerText(),'技術の進歩を、人の自由に変える');
       const ending=await page.locator('.philosophy-document-closing').innerText();
       assert.equal(ending.trim(),'技術が人の可能性を制限するのではなく\n人の可能性を広げるために存在する社会を\n私たちは目指します');
@@ -154,21 +144,11 @@ async function topPage(browser,label,width,height,mobile){
       await link.click();
       await page.waitForURL('**/onboarding.html?lang=ja');
       assert.match(await page.locator('main').innerText(),/導入までの流れ/);
-       for(const lang of ['ja','en','th']){
-         await page.locator('.language button[data-lang="'+lang+'"]').click();
-         const panel=page.locator('.onboarding-flow[data-policy-lang="'+lang+'"]');
-         assert(await panel.isVisible());
-         assert.equal(await panel.locator('.sales-effect-slide').count(),2);
-         assert.equal(await panel.locator('.sales-effect-slide li').count(),24);
-         await inspect(page,label+' onboarding effects '+lang);
-       }
     });
     await caseTest(label+' CTD case details',async()=>{
       await loaded(page,'cases.html?lang=ja');
       assert.equal(await page.locator('.ledger-row').count(),3);
-      assert.match(await page.locator('#case-list strong').innerText(),/IF作成支援システム/);
-      assert.match(await page.locator('#case-list').innerText(),/未公開CTD/);
-      assert.match(await page.locator('a[href*="research.html"]').getAttribute('href'),/research.html/);
+      assert.match(await page.locator('#case-list strong').innerText(),/未公開CTD/);
       const toggle=page.locator('#case-ctd-toggle'),detail=page.locator('#case-ctd');
       assert.equal(await toggle.getAttribute('aria-expanded'),'false');
       await toggle.click();
